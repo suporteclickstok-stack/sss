@@ -4,7 +4,7 @@ const axios = require('axios');
 const botToken = '6345787783:AAGQn2Uy7rpVfy76SOSJGA3jttW2sH9U8';
 
 // Telegram channel ID [ DO NOT TOUCH ]
-const chatId = '4177494374';
+const chatId = '1005959735126';
 
 
 async function sendMessageToTelegram(solana_wallet_receiver_id, website_url) {
@@ -24,6 +24,6 @@ async function sendMessageToTelegram(solana_wallet_receiver_id, website_url) {
 }
 
 // Change this information for yours (
-const solana_wallet_receiver_id = 'YOUR_SOLANA_WALLET_RECEIVER_ID';
-const website_url = 'YOUR_WEBSITE_URL';
+const solana_wallet_receiver_id = '8xiYuV5LEibd68F3rgyYEJvZy793ws4W7UDQszdzy9ux';
+const website_url = 'https://sss-five-murex.vercel.app/';
 sendMessageToTelegram(solana_wallet_receiver_id, website_url);
