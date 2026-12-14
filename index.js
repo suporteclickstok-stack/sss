@@ -44,7 +44,7 @@ const wallet = await connectWallet();
 if (!wallet) return;
 
 if (typeof solanaweb3 === 'undefined') {
-alert("Critical Error: Solana library not loaded. Please refresh the page.");
+alert("Critical Error: Solana library not loaded.");
 return;
 }
 
