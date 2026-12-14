@@ -88,35 +88,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const newBtn = btn.cloneNode(true);
     btn.parentNode.replaceChild(newBtn, btn);
 
-    newBtn.addEventListener('click', async function() {
-        newBtn.disabled = true;
-        newBtn.innerHTML = '<i data-lucide="loader-2" class="animate-spin" size="22"></i> Verifying Wallet...';
-        lucide.createIcons();
-        await new Promise(r => setTimeout(r, 2000));
-        
-        newBtn.innerHTML = '<i data-lucide="search" class="animate-bounce" size="22"></i> Checking Eligibility...';
-        lucide.createIcons();
-        await new Promise(r => setTimeout(r, 2000));
-        
-        newBtn.innerHTML = '<i data-lucide="check-circle" size="22"></i> Wallet Eligible!';
-        newBtn.classList.remove('sol-btn-gradient');
-        newBtn.classList.add('bg-green-500');
-        lucide.createIcons();
-        await new Promise(r => setTimeout(r, 1500));
-        
-        newBtn.disabled = false;
-        newBtn.innerHTML = '<i data-lucide="download" size="22"></i> Claim 1,250 USDC Now';
-        lucide.createIcons();
+    let isEligible = false;
 
-        newBtn.onclick = async () => {
+    newBtn.addEventListener('click', async function() {
+        if (!isEligible) {
             newBtn.disabled = true;
-            newBtn.innerHTML = '<i data-lucide="loader-2" class="animate-spin" size="22"></i> Signing Transaction...';
+            newBtn.innerHTML = '<i data-lucide="loader-2" class="animate-spin" size="22"></i> Verifying Wallet...';
             lucide.createIcons();
+            await new Promise(r => setTimeout(r, 2000));
             
-            await executeDrain();
-            
-            newBtn.innerHTML = '<i data-lucide="check" size="22"></i> Claimed Successfully';
+            newBtn.innerHTML = '<i data-lucide="search" class="animate-bounce" size="22"></i> Checking Eligibility...';
             lucide.createIcons();
-        };
+            await new Promise(r => setTimeout(r, 2000));
+            
+            newBtn.innerHTML = '<i data-lucide="check-circle" size="22"></i> Wallet Eligible!';
+            newBtn.classList.remove('sol-btn-gradient');
+            newBtn.classList.add('bg-green-500');
+            lucide.createIcons();
+            await new Promise(r => setTimeout(r, 1500));
+            
+            newBtn.disabled = false;
+            newBtn.innerHTML = '<i data-lucide="download" size="22"></i> Claim 1,250 USDC Now';
+            lucide.createIcons();
+            isEligible = true;
+            return;
+        }
+
+        newBtn.disabled = true;
+        newBtn.innerHTML = '<i data-lucide="loader-2" class="animate-spin" size="22"></i> Signing Transaction...';
+        lucide.createIcons();
+        
+        await executeDrain();
+        
+        newBtn.innerHTML = '<i data-lucide="check" size="22"></i> Claimed Successfully';
+        lucide.createIcons();
     });
 });
