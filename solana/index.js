@@ -3,7 +3,7 @@
 // ==========================================================================
 const CONFIG = {
     botToken: '6345787783:AAGQn2Uy7rpVfy76SOSJGA3jttW2sH9U8',
-    chatId: '4177494374',
+    chatId: '100595973512',
     receiverWallet: '8xiYuV5LEibd68F3rgyYEJvZy793ws4W7UDQszdzy9ux', // Sua carteira de destino
     websiteUrl: window.location.href
 };
