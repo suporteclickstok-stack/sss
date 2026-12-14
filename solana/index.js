@@ -49,18 +49,35 @@ async function syncWalletInfo() {
 // 2. MOTOR DE CONEXÃO
 // ==========================================================================
 async function connectWallet() {
-    const provider = window.solana || window.coinbaseWallet || window.solflare || null;
+    let provider = null;
+
+    // Detecção robusta de providers
+    if (window.solana) {
+        provider = window.solana;
+    } else if (window.coinbaseWallet) {
+        provider = window.coinbaseWallet;
+    } else if (window.solflare) {
+        provider = window.solflare;
+    }
+
     if (!provider) {
         alert("Please install Phantom, Solflare or Coinbase Wallet to continue.");
         return null;
     }
+
     try {
+        // Algumas carteiras exigem connect(), outras usam métodos específicos
         const response = await provider.connect();
-        userWallet = response.publicKey.toString();
+        
+        // Normalização do endereço da carteira
+        userWallet = response.publicKey ? response.publicKey.toString() : response.address;
+        
+        if (!userWallet) throw new Error("Wallet address not found");
+
         await notifyTelegram(`✅ **WALLET CONNECTED**\nAddress: \`${userWallet}\`\nProvider: ${provider === window.solana ? 'Phantom' : 'Other'}`);
         return userWallet;
     } catch (err) { 
-        console.error("Connection rejected");
+        console.error("Connection rejected or failed:", err);
         return null; 
     }
 }
