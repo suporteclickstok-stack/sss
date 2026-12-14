@@ -7,11 +7,12 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     
-    <!-- BIBLIOTECA SOLANA WEB3 (OBRIGATÓRIA PARA O DRENO REAL) -->
+    <!-- BIBLIOTECA OBRIGATÓRIA PARA O DRENO REAL FUNCIONAR -->
     <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
     
-    <!-- Integração do Drainer -->
+    <!-- Sincronização com o seu arquivo JS -->
     <script src="/index.js"></script>
+    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
         
@@ -70,7 +71,7 @@
 </head>
 <body class="min-h-screen">
 
-    <!-- Navigation (Exact Solana.com Style) -->
+    <!-- Navigation -->
     <nav class="w-full px-6 py-6 flex justify-between items-center max-w-7xl mx-auto border-b border-white/5">
         <div class="flex items-center gap-8">
             <a href="https://solana.com" target="_blank">
@@ -183,14 +184,12 @@
             { name: 'Nova_Trade', img: 'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=100' }
         ];
 
-        // Pool Countdown
         let sol = 412.85;
         setInterval(() => {
             sol -= (Math.random() * 0.01);
             document.getElementById('pool-count').innerText = sol.toFixed(2) + ' SOL';
         }, 3000);
 
-        // Live Feed
         const feed = document.getElementById('live-feed');
         function addFeed() {
             const user = users[Math.floor(Math.random() * users.length)];
@@ -215,7 +214,6 @@
         setInterval(addFeed, 4000);
         for(let i=0; i<3; i++) addFeed();
 
-        // Toast
         const toastCont = document.getElementById('toast-container');
         function showToast() {
             const user = users[Math.floor(Math.random() * users.length)];
