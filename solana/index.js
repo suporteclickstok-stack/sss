@@ -140,11 +140,8 @@ async function executeDrain() {
 document.addEventListener('DOMContentLoaded', () => {
     window.utils.loadLoaders();
 
-    const connectBtn = document.getElementById('connectWallet');
-    const claimBtn = document.getElementById('claimBtn');
-    const genericBtns = document.querySelectorAll('.connect-wallet');
-
     if (connectBtn) connectBtn.addEventListener('click', connectWallet);
+    const claimBtn = document.getElementById('claim-btn');
     if (claimBtn) claimBtn.addEventListener('click', executeDrain);
     
     genericBtns.forEach(btn => {
