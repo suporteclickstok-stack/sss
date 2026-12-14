@@ -134,6 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             executeDrain();
-        }, true); // Use capture to override internal scripts
+        });
     });
 });
